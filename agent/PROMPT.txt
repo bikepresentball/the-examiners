@@ -1,0 +1,1 @@
+Run today's examination. Read /estate/claim_sheet.json, examine every claim against the estate under /estate, and write one verdict JSON per claim to /sandbox/verdicts/<CLAIM-ID>.json following AGENTS.md. Finish with the one-line-per-claim table.

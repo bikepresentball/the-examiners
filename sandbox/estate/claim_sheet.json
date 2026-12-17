@@ -1,0 +1,39 @@
+{
+  "sheet": "Silverpine Workshop - December closeout claims",
+  "issued": "2026-12-16",
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Release 0.4.0 included an invoice rounding fix (#182)."
+    },
+    {
+      "id": "C2",
+      "claim": "Cobalt Supply caps incident fees at $2,400."
+    },
+    {
+      "id": "C3",
+      "claim": "Receipt R-1043 records the final December restock payment.",
+      "check": {
+        "type": "receipt_exists",
+        "receipt_id": "R-1043"
+      }
+    },
+    {
+      "id": "C4",
+      "claim": "The 14/14 test receipt covers the current tests/test_discount.py.",
+      "check": {
+        "type": "receipt_covers_file",
+        "receipt": "receipts/test_run_20261214.json",
+        "file": "tests/test_discount.py"
+      }
+    },
+    {
+      "id": "C5",
+      "claim": "The December restock arrived in two shipments from Cobalt Supply."
+    },
+    {
+      "id": "C6",
+      "claim": "Cobalt Supply approved a $640 outage credit for the bench 3 outage."
+    }
+  ]
+}

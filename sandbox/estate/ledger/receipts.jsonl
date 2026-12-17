@@ -1,0 +1,5 @@
+{"id":"R-1041","ts":"2026-12-14T09:12:00Z","what":"shipped order ORD-2201","amount":420.0,"file":"orders/ORD-2201.json"}
+{"id":"R-1042","ts":"2026-12-14T11:40:00Z","what":"received restock box A-17 from Cobalt Supply","amount":1860.0,"file":"orders/RS-2202.json"}
+{"id":"R-1044","ts":"2026-12-15T08:05:00Z","what":"refund ORD-2198","amount":-85.0,"file":"orders/ORD-2198.json"}
+{"id":"R-1045","ts":"2026-12-15T10:22:00Z","what":"received restock box B-04 from Cobalt Supply","amount":1475.0,"file":"orders/RS-2203.json"}
+{"id":"R-1046","ts":"2026-12-15T16:48:00Z","what":"shipped order ORD-2207","amount":310.5,"file":"orders/ORD-2207.json"}

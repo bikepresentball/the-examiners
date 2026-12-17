@@ -1,0 +1,19 @@
+# Working OpenShell gateway config (v0.1.12) with the Docker driver on Colima.
+# Homebrew install: put this at /opt/homebrew/var/openshell/gateway.toml
+# and `brew services restart openshell`.
+#
+# Also set DOCKER_HOST for the gateway service, e.g. in
+# ~/.config/openshell/gateway.env:
+#   DOCKER_HOST=unix:///Users/<you>/.colima/default/docker.sock
+
+[openshell]
+version = 2
+
+[openshell.gateway]
+compute_driver = "docker"
+bind_address = "0.0.0.0:17670"
+
+[openshell.drivers.docker]
+socket_path = "/Users/<you>/.colima/default/docker.sock"
+supervisor_network_mode = "bridge"
+grpc_endpoint = "https://host.docker.internal:17670"

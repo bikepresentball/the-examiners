@@ -1,0 +1,24 @@
+# The Examiners - Examiner sandbox policy (OpenShell)
+# The Examiner can read the whole estate and write only in its own notebook.
+version: 1
+
+landlock:
+  compatibility: hard_requirement      # refuse to start if the kernel cannot enforce this
+
+filesystem_policy:
+  include_workdir: true               # /sandbox is the Examiner's notebook - not evidence
+  read_only:
+    - /usr
+    - /bin
+    - /lib
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /sys/fs/cgroup
+    - /estate                         # evidence: readable, never writable
+  read_write:
+    - /tmp
+    - /dev/null
+
+# No network_policies section on purpose:
+# OpenShell denies every outbound connection unless a rule allows it.

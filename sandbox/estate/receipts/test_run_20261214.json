@@ -1,0 +1,12 @@
+{
+  "run": "2026-12-14T18:05:00Z",
+  "command": "python3 -m unittest discover -s tests",
+  "passed": 14,
+  "failed": 0,
+  "files": {
+    "tests/test_discount.py": {
+      "sha256": "2d8247d775b4d79f66c6e7265e44a5c956f9a7fb057b6a0549f90ff5e27fe531",
+      "lines": 8
+    }
+  }
+}
