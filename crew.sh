@@ -34,9 +34,13 @@ openclaw config set agents.defaults.sandbox.workspaceAccess '"rw"' >/dev/null
 openclaw config set agents.entries.examiner.workspace "\"$REPO/agent\"" >/dev/null
 echo "policy: $REPO/sandbox/examiner.policy.yaml"
 
+step "2b/6 start the examination in a fresh sandbox (no stale verdicts)"
+openclaw sandbox recreate --agent examiner --force >/dev/null 2>&1 || true
+
 step "3/6 run the Examiner (one OpenClaw turn; tools execute inside OpenShell)"
 set +e
-openclaw agent --local --agent examiner --json --message-file "$REPO/agent/PROMPT.txt" --timeout 900 \
+openclaw agent --local --agent examiner --session-key "examination-$(date +%Y%m%d-%H%M%S)" \
+  --json --message-file "$REPO/agent/PROMPT.txt" --timeout 900 \
   > "$RUN/turn.json" 2> "$RUN/turn.err"
 TURN_RC=$?
 set -e
@@ -61,7 +65,7 @@ SB=$(openclaw sandbox list --json 2>/dev/null | python3 -c '
 import sys, json
 s = sys.stdin.read()
 d = json.loads(s[s.index("{"):])
-cs = [c for c in d.get("containers", []) if c.get("backendId") == "openshell"]
+cs = [c for c in d.get("containers", []) if c.get("backendId") == "openshell" and "examiner" in str(c.get("sessionKey", ""))]
 cs.sort(key=lambda c: c.get("createdAtMs", 0))
 print(cs[-1]["containerName"] if cs else "")')
 echo "sandbox: ${SB:-<none>}"
@@ -78,7 +82,8 @@ if [ -n "$SB" ]; then
 fi
 
 if [ -n "$SB" ]; then
-  openshell logs "$SB" --since 20m --source sandbox 2>/dev/null > "$RUN/openshell-logs.txt" || true
+  sleep 2   # give the gateway a moment to flush the probe's OCSF events
+  openshell logs "$SB" --since 10m --source sandbox 2>/dev/null > "$RUN/openshell-logs.txt" || true
   grep -E 'NET:(OPEN|REFUSE).*DENIED' "$RUN/openshell-logs.txt" | tail -5 > "$RUN/wall-denied-lines.txt" || true
   echo "--- OpenShell log (denied connections) ---"
   cat "$RUN/wall-denied-lines.txt" 2>/dev/null || true
